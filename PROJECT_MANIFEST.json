@@ -1,0 +1,19 @@
+{
+  "name": "Pay Anywhere",
+  "slug": "pay-anywhere",
+  "duration_days": 60,
+  "target": "global",
+  "scope": "web-admin",
+  "stack": [
+    "Java 21",
+    "Spring Boot",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "Kafka",
+    "Redis",
+    "Python FastAPI",
+    "Docker",
+    "AWS"
+  ]
+}
