@@ -1,0 +1,11 @@
+server: { port: 8083 }
+spring:
+ datasource: { url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/payanywhere}, username: ${SPRING_DATASOURCE_USERNAME:payanywhere}, password: ${SPRING_DATASOURCE_PASSWORD:local_dev_only_change_me} }
+ jpa: { hibernate: { ddl-auto: validate }, properties: { hibernate: { default_schema: payments } } }
+ flyway: { schemas: payments, default-schema: payments, create-schemas: true }
+ data: { redis: { host: ${SPRING_DATA_REDIS_HOST:localhost}, port: 6379, password: ${SPRING_DATA_REDIS_PASSWORD:local_redis_password} } }
+ kafka: { bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}, producer: { key-serializer: org.apache.kafka.common.serialization.StringSerializer, value-serializer: org.apache.kafka.common.serialization.StringSerializer } }
+management: { endpoints: { web: { exposure: { include: health,info } } } }
+app:
+ jwt: { secret: ${APP_JWT_SECRET:local-development-secret-change-this-to-a-long-random-secret-at-least-32-bytes} }
+ fraud-url: ${FRAUD_SERVICE_URL:http://localhost:8090}
